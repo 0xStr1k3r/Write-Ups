@@ -1,0 +1,21 @@
+[
+    "TryHackMe/Learn/Regular Expressions.md",
+    "TryHackMe/SOC Level 2/mod-1  Log Analysis/Splunk   Dashboards and Reports.md",
+    "TryHackMe/SOC Level 2/mod-1  Log Analysis/Splunk    Exploring SPL.md",
+    "TryHackMe/SOC Level 2/mod-1  Log Analysis/Intro to Logs.md",
+    "TryHackMe/SOC Level 2/mod-1  Log Analysis/Intro to Log Analysis.md",
+    "TryHackMe/SOC Level 2/mod-1  Log Analysis/Splunk    Setting up a SOC Lab.md",
+    "TryHackMe/SOC Level 2/mod-1  Log Analysis/Splunk   Data Manipulation.md",
+    "TryHackMe/SOC Level 2/mod-1  Log Analysis/Log Operations.md",
+    "TryHackMe/Soc-1/Mod-4/Windows Event Logs.md",
+    "TryHackMe/Soc-1/Mod-4/Sysinternals.md",
+    "TryHackMe/Soc-1/Mod-4/Wazuh.md",
+    "TryHackMe/Soc-1/mod-6 Digital Forensics and Incident Response/Unattended.md",
+    "TryHackMe/Soc-1/mod-6 Digital Forensics and Incident Response/Critical.md",
+    "TryHackMe/Soc-1/mod-7  Phishing Analysis/Phishing Emails in Action.md",
+    "TryHackMe/Soc-1/mod-7  Phishing Analysis/Snapped Phish-ing Line.md",
+    "TryHackMe/Soc-1/mod-7  Phishing Analysis/Phishing Prevention.md",
+    "TryHackMe/Soc-1/mod-7  Phishing Analysis/Phishing Analysis Tools.md",
+    "TryHackMe/Soc-1/mod-7  Phishing Analysis/Phishing Analysis Fundamentals.md",
+    "TryHackMe/Soc-1/mod-7  Phishing Analysis/The Greenholt Phish.md"
+]

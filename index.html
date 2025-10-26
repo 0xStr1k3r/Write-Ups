@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R00tStr1k3r  Writeups</title>
+
+<!-- Markdown + Syntax Highlight -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<link rel="stylesheet" href="web/theme.css">
+
+<style>
+:root {
+  --bg: #0f0f0f;
+  --card: #1a1a1a;
+  --accent: #00c2d4;
+  --accent-hover: #3df500;
+  --text: #e6e6e6;
+  --text-secondary: #a0a0a0;
+  --border: #333;
+  --shadow: rgba(0, 212, 170, 0.1);
+  --shadow-hover: rgba(11, 212, 0, 0.753);
+}
+
+* { box-sizing: border-box; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  margin: 0;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* Header */
+header {
+  background: var(--card);
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+h1 {
+  color: var(--accent);
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: 1px;
+  text-shadow: 0 0 10px var(--shadow);
+}
+
+/* Container and Layout */
+.container {
+  display: flex;
+  min-height: calc(100vh - 120px);
+}
+#sidebar {
+  width: 300px;
+  background: var(--card);
+  border-right: 1px solid var(--border);
+  padding: 20px;
+  overflow-y: auto;
+}
+#sidebar h2 {
+  color: var(--accent);
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+#sidebar #search {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin-bottom: 20px;
+  transition: border-color 0.2s;
+  font-size: 0.9rem;
+}
+#sidebar #search:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+#file-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+#file-list li {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin-bottom: 8px;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+#file-list li:hover {
+  border-color: var(--accent);
+  background: var(--bg);
+}
+#file-list a {
+  display: block;
+  padding: 12px 15px;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 400;
+  transition: color 0.2s;
+}
+#file-list a:hover {
+  color: var(--accent);
+}
+#content {
+  flex: 1;
+  padding: 0;
+}
+
+/* Viewer */
+#viewer {
+  padding: 30px;
+  background: var(--bg);
+  line-height: 1.8;
+  max-width: 100%;
+  margin: 0;
+  min-height: calc(100vh - 120px);
+  overflow-y: auto;
+}
+#viewer-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+#viewer h1 {
+  color: var(--accent);
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 10px;
+}
+#viewer h2 {
+  color: var(--accent);
+  font-size: 2rem;
+  font-weight: 600;
+  margin-top: 30px;
+  margin-bottom: 15px;
+  border-left: 3px solid var(--accent);
+  padding-left: 15px;
+}
+#viewer h3 {
+  color: var(--accent);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-top: 25px;
+  margin-bottom: 10px;
+}
+#viewer p {
+  margin-bottom: 15px;
+}
+#viewer pre {
+  background: var(--card);
+  padding: 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 20px 0;
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+#viewer pre code {
+  background: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  color: inherit !important;
+}
+#viewer code {
+  color: #00ddff;
+  font-family: 'Fira Code', monospace;
+}
+#viewer a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+#viewer a:hover {
+  color: #2ccc00;
+  text-decoration: underline;
+}
+#viewer blockquote {
+  border-left: 3px solid var(--accent);
+  padding: 15px 20px;
+  color: var(--text-secondary);
+  margin: 20px 0;
+  font-style: italic;
+  background: rgba(0, 212, 170, 0.05);
+  border-radius: 6px;
+}
+#viewer img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin: 20px 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+#viewer ul, #viewer ol {
+  margin: 15px 0;
+  padding-left: 30px;
+}
+#viewer li {
+  margin-bottom: 8px;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 0.9em;
+  color: var(--text-secondary);
+  background: var(--card);
+}
+footer a {
+  color: var(--accent);
+  text-decoration: none;
+  margin: 0 10px;
+  transition: color 0.2s;
+}
+footer a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+  #sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    max-height: 300px;
+  }
+  #viewer {
+    padding: 20px;
+  }
+  #viewer-content {
+    max-width: 100%;
+  }
+  header h1 {
+    font-size: 1.5rem;
+  }
+}
+
+.hidden { display: none; }
+.fade-in { animation: fadeIn 0.3s ease-out; }
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Loading Animation */
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 150px;
+  flex-direction: column;
+}
+.loading-spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 15px;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.loading-text {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+</style>
+</head>
+
+<body>
+  <header>
+    <h1>R00tStr1k3r’s  Writeups</h1>
+  </header>
+
+  <div class="container">
+    <aside id="sidebar">
+      <h2>Writeups</h2>
+      <input type="text" id="search" placeholder="Search..." />
+      <ul id="file-list"></ul>
+    </aside>
+    <main id="content">
+      <article id="viewer" class="hidden">
+        <div id="viewer-content"></div>
+      </article>
+    </main>
+  </div>
+
+  <footer>
+    <p>
+      <a href="https://linkedin.com/in/chiranjeevidiviti463" target="_blank">LinkedIn</a> |
+      <a href="https://github.com/0xStr1k3r" target="_blank">GitHub</a> |
+      <a href="https://0xstr1k3r.github.io/My-Portfolio/" target="_blank">Portfolio Website</a>
+    </p>
+  </footer>
+
+<script>
+async function loadFiles() {
+  const res = await fetch('web/files.json');
+  const files = await res.json();
+  const list = document.getElementById('file-list');
+  const viewer = document.getElementById('viewer');
+  const viewerContent = document.getElementById('viewer-content');
+
+  function renderList(filter = '') {
+    // Show loading state for search
+    if (filter) {
+      list.innerHTML = `
+        <div class="loading" style="height: 100px;">
+          <div class="loading-spinner" style="width: 30px; height: 30px; border-width: 3px;"></div>
+          <div class="loading-text" style="font-size: 0.9rem;">Searching...</div>
+        </div>
+      `;
+      // Simulate search delay for better UX
+      setTimeout(() => {
+        const filteredFiles = files.filter(f => f.toLowerCase().includes(filter.toLowerCase()));
+        list.innerHTML = '';
+        if (filteredFiles.length === 0) {
+          list.innerHTML = '<li style="text-align: center; padding: 20px; color: var(--text-secondary);">No writeups found</li>';
+        } else {
+          filteredFiles.forEach(f => {
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.textContent = f.replace(/^.*[\\/]/, '').replace('.md','');
+            a.href = '#';
+            a.onclick = async () => {
+              // Show loading state with animation
+              viewerContent.innerHTML = `
+                <div class="loading">
+                  <div class="loading-spinner"></div>
+                  <div class="loading-text">Loading writeup...</div>
+                </div>
+              `;
+              viewer.classList.remove('hidden');
+              viewer.classList.add('fade-in');
+
+              try {
+                const md = await fetch(f).then(r => r.text());
+                viewerContent.innerHTML = marked.parse(md);
+                hljs.highlightAll();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              } catch (error) {
+                viewerContent.innerHTML = `
+                  <div class="loading">
+                    <div style="color: var(--text-secondary); font-size: 1.2rem; margin-bottom: 10px;">⚠️</div>
+                    <div class="loading-text">Error loading content</div>
+                  </div>
+                `;
+              }
+            };
+            li.appendChild(a);
+            list.appendChild(li);
+          });
+        }
+      }, 300);
+    } else {
+      list.innerHTML = '';
+      files.forEach(f => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.textContent = f.replace(/^.*[\\/]/, '').replace('.md','');
+        a.href = '#';
+        a.onclick = async () => {
+          // Show loading state with animation
+          viewerContent.innerHTML = `
+            <div class="loading">
+              <div class="loading-spinner"></div>
+              <div class="loading-text">Loading writeup...</div>
+            </div>
+          `;
+          viewer.classList.remove('hidden');
+          viewer.classList.add('fade-in');
+
+          try {
+            const md = await fetch(f).then(r => r.text());
+            viewerContent.innerHTML = marked.parse(md);
+            hljs.highlightAll();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } catch (error) {
+            viewerContent.innerHTML = `
+              <div class="loading">
+                <div style="color: var(--text-secondary); font-size: 1.2rem; margin-bottom: 10px;">⚠️</div>
+                <div class="loading-text">Error loading content</div>
+              </div>
+            `;
+          }
+        };
+        li.appendChild(a);
+        list.appendChild(li);
+      });
+    }
+  }
+
+  renderList();
+  document.getElementById('search').addEventListener('input', e => renderList(e.target.value));
+}
+
+loadFiles();
+</script>
+</body>
+</html>
+ 

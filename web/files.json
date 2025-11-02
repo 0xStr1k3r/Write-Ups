@@ -1,10 +1,13 @@
 [
+    "TryHackMe/Learn/History of Malware.md",
     "TryHackMe/Learn/Regular Expressions.md",
+    "TryHackMe/SOC Level 2/Advanced ELK/Logstash    Data Processing Unit.md",
     "TryHackMe/SOC Level 2/mod-1  Log Analysis/Splunk   Dashboards and Reports.md",
     "TryHackMe/SOC Level 2/mod-1  Log Analysis/Splunk    Exploring SPL.md",
     "TryHackMe/SOC Level 2/mod-1  Log Analysis/Intro to Logs.md",
     "TryHackMe/SOC Level 2/mod-1  Log Analysis/Intro to Log Analysis.md",
     "TryHackMe/SOC Level 2/mod-1  Log Analysis/Splunk    Setting up a SOC Lab.md",
+    "TryHackMe/SOC Level 2/mod-1  Log Analysis/Fixit.md",
     "TryHackMe/SOC Level 2/mod-1  Log Analysis/Splunk   Data Manipulation.md",
     "TryHackMe/SOC Level 2/mod-1  Log Analysis/Log Operations.md",
     "TryHackMe/Soc-1/Mod-4/Windows Event Logs.md",
